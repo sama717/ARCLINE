@@ -51,11 +51,43 @@ to that business — not generic.
 
 ## Getting Started
 
-```bash
-git clone https://github.com/your-username/arcline.git
-cd arcline
-npm install
-```
+### Prerequisites
+Node.js (v18+ recommended)
+PostgreSQL database instance
+API Keys for Anthropic (Claude) and/or OpenAI (GPT-4)
+
+### Setup Instructions
+
+1. **Clone the repository:**
+    git clone https://github.com/your-username/arcline.git
+    cd arcline
+
+2. **Install dependencies:**
+    npm install
+
+3. **Configure Environment Variables:**
+    Create a `.env` file in the root directory:
+  Database
+     DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE?schema=public"
+
+  AI APIs
+     ANTHROPIC_API_KEY="your-claude-api-key"
+     OPENAI_API_KEY="your-openai-api-key"
+
+  Port Configuration
+     PORT=5000
+
+4. **Initialize Database & Prisma:**
+     npx prisma migrate dev --name init
+     npx prisma db seed
+
+ 5. **Start the Development Servers:**
+  Start backend
+     npm run dev:server
+
+  Start frontend
+     npm run dev:client
+
 
 More setup instructions coming soon as the project takes shape.
 
