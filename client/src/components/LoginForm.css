@@ -1,0 +1,156 @@
+.login-form {
+  width: 100%;
+  max-width: 420px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-form__title {
+  font-size: 32px;
+  letter-spacing: -0.8px;
+  margin: 0;
+}
+
+.login-form__subtitle {
+  margin: 0;
+  color: var(--text);
+}
+
+.login-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.login-form__field label {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.login-form__field input[type='email'],
+.login-form__field input[type='password'],
+.login-form__field input[type='text'] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+}
+
+.login-form__field input:disabled,
+.login-form__checkbox input:disabled,
+.login-form__toggle:disabled,
+.login-form__submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.login-form__field input[aria-invalid='true'] {
+  border-color: #c62828;
+}
+
+.login-form__password-row {
+  display: flex;
+  gap: 8px;
+}
+
+.login-form__password-row input {
+  flex: 1;
+}
+
+.login-form__toggle {
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  color: var(--text-h);
+  border-radius: 8px;
+  padding: 0 12px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.login-form__error {
+  margin: 0;
+  color: #c62828;
+  font-size: 14px;
+}
+
+.login-form__banner {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fdecea;
+  color: #8a1c1c;
+}
+
+.login-form__banner--success {
+  background: #e8f5e9;
+  color: #1b5e20;
+}
+
+.login-form__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.login-form__checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.login-form__forgot {
+  color: var(--accent);
+}
+
+.login-form__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-form__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: login-spin 0.7s linear infinite;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes login-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
