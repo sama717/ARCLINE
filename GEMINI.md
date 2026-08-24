@@ -29,3 +29,27 @@ backend calls over HTTP.
 - Commits: Conventional Commits (feat, fix, docs, chore, refactor)
 - Branching: main + feature branches
 - Code style: ESLint + Prettier
+
+## Rules Learned (FE-04)
+
+- **Backend validation must check format, not just truthiness.**
+  `if (email && password)` is not validation — it accepts whitespace,
+  garbage strings, and any non-empty value. Every endpoint accepting
+  user input must validate actual format/type (e.g. regex for email)
+  server-side, even if the client already validates.
+
+- **All form inputs must trim and reject whitespace-only values.**
+  Native HTML `required` does not catch `"   "` as empty. Explicit
+  `.trim() !== ''` checks are required on both client and server for
+  any required field.
+
+- **No form or endpoint is done without passing tests.** Every new
+  form/validation change requires Jest tests covering the validation
+  rules and error states before being considered complete — a form
+  that "looks like it works" in manual testing is not sufficient
+  (see: round one's fake-auth bug, which was invisible without
+  reading the code).
+
+- **Error messages must never reveal which field failed** on
+  authentication endpoints (e.g. "Incorrect email or password.", not
+  "Email not found").
